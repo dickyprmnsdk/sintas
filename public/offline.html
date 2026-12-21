@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#006837" />
+        <title>Tidak ada koneksi · SINTASI</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                box-sizing: border-box;
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    'Segoe UI',
+                    sans-serif;
+                background: #ffffff;
+                color: #1a1a1a;
+                text-align: center;
+            }
+            main {
+                max-width: 360px;
+            }
+            img {
+                width: 88px;
+                height: 88px;
+            }
+            h1 {
+                font-size: 1.25rem;
+                margin: 20px 0 8px;
+            }
+            p {
+                margin: 0 0 24px;
+                color: #5f6368;
+                line-height: 1.5;
+            }
+            button {
+                border: 0;
+                border-radius: 10px;
+                padding: 12px 24px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                background: #006837;
+                color: #ffffff;
+                cursor: pointer;
+            }
+            @media (prefers-color-scheme: dark) {
+                body {
+                    background: #121212;
+                    color: #f5f5f5;
+                }
+                p {
+                    color: #a0a0a0;
+                }
+                button {
+                    background: #009245;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img src="/icons/icon-192.png" alt="SINTASI" />
+            <h1>Tidak ada koneksi internet</h1>
+            <p>SINTASI membutuhkan koneksi untuk menampilkan data terbaru. Periksa jaringan Anda lalu coba lagi.</p>
+            <button type="button" onclick="location.reload()">Coba lagi</button>
+        </main>
+    </body>
+</html>

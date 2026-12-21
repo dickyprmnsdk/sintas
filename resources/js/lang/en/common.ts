@@ -1,0 +1,30 @@
+const common = {
+    appName: 'SINTASI',
+    appLongName:
+        'System for Integrated Thesis, Examination & Supervision Administration',
+    decree: 'Decree :number',
+    work: 'Final Project',
+    save: 'Save',
+    saving: 'Saving…',
+    cancel: 'Cancel',
+    confirmOverQuota: 'I understand and still want to assign this lecturer',
+    back: 'Back',
+    addNew: 'Add New',
+    edit: 'Edit',
+    delete: 'Delete',
+    close: 'Close',
+    more: 'More',
+    loading: 'Loading',
+    breadcrumb: 'Breadcrumb',
+    optional: 'optional',
+    active: 'Active',
+    inactive: 'Inactive',
+    activate: 'Activate',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    toggleSidebar: 'Toggle sidebar',
+    sidebar: 'Sidebar',
+    sidebarDescription: 'Displays the mobile sidebar.',
+};
+
+export default common;

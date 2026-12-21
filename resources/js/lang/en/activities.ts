@@ -1,0 +1,460 @@
+const activities = {
+    types: {
+        proposal_seminar: 'Proposal seminar',
+        final_defense: 'Final defense',
+        yudisium: 'Yudisium',
+    },
+    statuses: {
+        submitted: 'Waiting for verification',
+        revision_requested: 'Needs fixes',
+        verified: 'Verified',
+        rejected: 'Rejected',
+    },
+    yudisium: {
+        title: 'Yudisium Management',
+        description:
+            'Students who registered for yudisium in your programs. Open periods in Seminar/Defense Periods, and verify in Registration Verification. The Kaprodi issues decrees in Graduation Decisions.',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'No yudisium registrations yet.',
+        columns: {
+            student: 'Student',
+            period: 'Period',
+            status: 'Status',
+            decree: 'Decree',
+        },
+        graduated: 'Graduated',
+        decreeDraft: 'Not published',
+        defenseTitle: 'Final defense',
+        defenseComplete:
+            'Your final defense is complete. You can register when a yudisium period is open.',
+        defenseIncomplete:
+            'Yudisium opens once your final defense is passed and any revision is approved by both supervisors.',
+        graduatedPredicate: 'Graduation predicate: :predicate (GPA :gpa)',
+        graduatedTitle: 'Officially graduated',
+        graduatedDecree: 'Decree :number dated :date',
+    },
+    graduations: {
+        title: 'Graduation Decisions',
+        description:
+            'The Kaprodi issues a numbered decree for the yudisium registrations the Sekprodi verified, then publishes it (Academic Guidelines Art. 79). Students count as graduated only after publication.',
+        searchPlaceholder: 'Search decree number',
+        empty: 'No decrees yet.',
+        columns: {
+            decree: 'Decree',
+            period: 'Period',
+            students: 'Students',
+            status: 'Status',
+        },
+        published: 'Published',
+        draft: 'Not published',
+        publish: 'Publish',
+        createTitle: 'Issue graduation decree',
+        createDescription:
+            'The decree number is taken from Numbering Sequences and covers every verified registration of the period without a decree.',
+        sequenceMissing:
+            'Create the numbering sequence “sk_yudisium” in Numbering Sequences first.',
+        noCandidates:
+            'No yudisium period has verified registrations waiting for a decree.',
+        fields: {
+            period: 'Yudisium period',
+            periodOption: ':name (:count students)',
+            decidedOn: 'Decree date',
+            notes: 'Notes',
+        },
+        deleteDetails: 'Its students become candidates again.',
+        predicates: {
+            satisfactory: 'Satisfactory',
+            very_satisfactory: 'Very satisfactory',
+            cum_laude: 'Cum laude',
+        },
+        gpaPredicate: 'GPA :gpa · :predicate',
+        noPredicate: 'GPA :gpa · no predicate',
+    },
+    revision: {
+        title: 'Revision',
+        description:
+            'Revisions requested at the final defense must be approved by both supervisors before yudisium opens.',
+        noResult: 'Your final defense has no result yet.',
+        notNeeded:
+            'Your final defense was passed without revision. Nothing to do here.',
+        failed: 'Your final defense was not passed. Contact your supervisors and the Sekprodi about the next step.',
+        notesTitle: 'Requested revisions',
+        approvalTitle: 'Supervisor approval of the revision',
+        howTo: 'Send your revised draft in the supervision chat (stage “Revision”); each supervisor then gives the “Revision” approval.',
+        complete:
+            'Both supervisors approved your revision. You can now register for yudisium.',
+        openChat: 'Open supervision chat',
+    },
+    outcomes: {
+        passed: 'Passed',
+        passed_with_revision: 'Passed with revision',
+        failed: 'Not passed',
+    },
+    rubrics: {
+        title: 'Assessment Rubrics',
+        description:
+            'Components, weights, and the passing score per activity. Saving creates a new version; results keep the version they were assessed with.',
+        searchPlaceholder: 'Type to search, then press Enter',
+        empty: 'No rubrics yet.',
+        columns: {
+            rubric: 'Rubric',
+            scope: 'Applies to',
+            components: 'Components',
+            passing: 'Passing score',
+        },
+        allPrograms: 'All study programs',
+        version: 'Version :version',
+        used: 'Used',
+        createTitle: 'New rubric version',
+        createDescription:
+            'Weights must add up to 100. Start from an existing version with “Use as base”.',
+        useAsBase: 'Use as base',
+        fields: {
+            type: 'Activity',
+            program: 'Study program',
+            allPrograms: 'All study programs (administrator)',
+            passingScore: 'Passing score (0–100)',
+            notes: 'Notes',
+            components: 'Components',
+            componentName: 'Component',
+            componentNamePlaceholder: 'e.g. Presentation',
+            weight: 'Weight (%)',
+            addComponent: 'Add component',
+            totalWeight: 'Total weight: :total%',
+        },
+    },
+    assessments: {
+        title: 'Assessments',
+        description:
+            'Score the seminars and defenses you assess. Each component is scored 0–100; the total follows the rubric weights. Scores can change until the Sekprodi finalizes the result.',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'Nothing to assess yet.',
+        columns: {
+            student: 'Student',
+            activity: 'Activity',
+            time: 'Time',
+            role: 'Your role',
+            score: 'Your score',
+        },
+        notSubmitted: 'Not scored',
+        notStarted: 'Not started yet',
+        finalized: 'Finalized',
+        noRubric: 'No rubric yet',
+        assess: 'Score',
+        edit: 'Change',
+        dialogTitle: 'Score :name',
+        rubricInfo: 'Rubric v:version · passing score :passing',
+        total: 'Total: :total',
+        notes: 'Notes (optional)',
+    },
+    results: {
+        title: 'Seminar/Defense Results',
+        description:
+            'Supervisors and examiners score in Assessments. Once every panel member has scored, the score report arrives here and the Sekprodi declares the outcome: Passed, Passed with revision, or Failed. The outcome opens the next step (revision, final defense, or yudisium).',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'No schedules in this list.',
+        states: {
+            pending: 'Not finalized',
+            finalized: 'Finalized',
+        },
+        columns: {
+            student: 'Student',
+            assessors: 'Board',
+            score: 'Final score',
+            outcome: 'Outcome',
+        },
+        report: 'Score report',
+        notScored: 'not scored yet',
+        scoredCount: ':count/:total scores in',
+        average: 'Average (final score): :score',
+        passingScore: 'passing score :score',
+        recommendation: 'Rubric recommendation: :outcome',
+        waitingScores:
+            'Waiting for every panel member to score. The outcome can be declared once the scores are complete.',
+        waiting: 'Not recorded yet',
+        notStarted: 'Not started yet',
+        finalScore: 'Final score',
+        finalScoreHint: 'Taken automatically from the panel average.',
+        optional: 'Optional',
+        minutes: 'Scanned minutes',
+        minutesHint: 'Optional. PDF or photo, kept as an archive.',
+        downloadMinutes: 'Download minutes',
+        finalize: 'Record result',
+        view: 'View',
+        dialogTitle: 'Record result: :name',
+        outcome: 'Outcome',
+        notes: 'Notes for the student',
+        notesPlaceholder: 'Required unless the outcome is “Passed”',
+        finalizedBy: 'Recorded by :name on :date',
+    },
+    examiners: {
+        title: 'Examiner Assignment',
+        description:
+            'Assign the examiners of students whose proposal-seminar (S1) or final-defense registration was verified, before the Sekprodi schedules it. A proposal seminar needs examiner 1 (with supervisor 1); a final defense needs examiners 1 and 2 (with both supervisors). Examiners cannot be the student’s supervisors.',
+        searchPlaceholder: 'Search title, student ID, or name',
+        empty: 'No verified proposal-seminar or final-defense registrations yet.',
+        columns: {
+            student: 'Student',
+            supervisors: 'Supervisors',
+            examiner1: 'Examiner 1',
+            examiner2: 'Examiner 2',
+        },
+        notNeeded: 'None at a proposal seminar',
+        notOnPanel: 'Does not examine the proposal seminar',
+        panel: {
+            proposal_seminar:
+                'A proposal seminar is examined by supervisor 1 and examiner 1.',
+            final_defense:
+                'A final defense is examined by all four: supervisor 1, supervisor 2, examiner 1, and examiner 2.',
+        },
+        notAssigned: 'Not assigned',
+        assign: 'Assign',
+        change: 'Change',
+        dialogTitle: ':activity examiners for :name',
+        examiner: 'Examiner :position',
+        selectLecturer: 'Select a lecturer',
+        activeCount: ':count examinations',
+        semesterCount: ':count/:max this semester',
+        full: 'reference limit reached',
+        quotaHint:
+            'Reference limit: :max examinations per lecturer per semester (:semester). Lecturers above it can still be chosen after confirming.',
+        noSemester:
+            'No academic period is active or the reference limit is off, so examination counts are shown for information only.',
+        supervisorHint: 'Supervisors: :names',
+        reason: 'Reason for replacement',
+        reasonPlaceholder: 'Required when replacing a current examiner',
+        history: 'Previous examiners',
+        historyItem: 'Examiner :position: :name — :reason',
+    },
+    schedules: {
+        title: 'Schedules',
+        description:
+            'Schedule verified registrations. A time that clashes with a room, a lecturer, or the student is refused. Publish to notify the student and lecturers.',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'No registrations in this list.',
+        states: {
+            unscheduled: 'Not scheduled',
+            draft: 'Scheduled (not published)',
+            published: 'Published',
+        },
+        columns: {
+            student: 'Student',
+            participants: 'Lecturers',
+            schedule: 'Schedule',
+            place: 'Place',
+        },
+        roles: {
+            supervisor: 'Supervisor :position',
+            examiner: 'Examiner :position',
+            chair: 'Chair of examiners (Supervisor 1)',
+            secretary: 'Secretary of examiners (Supervisor 2)',
+        },
+        noticeHint:
+            'A schedule is announced at least :days days ahead (SOP), so the start must be at least :days days from now.',
+        add: 'Add schedule',
+        pickTitle: 'Choose a registration to schedule',
+        pickDescription:
+            'Only verified seminar/defense registrations without a schedule are listed.',
+        pickEmpty:
+            'No verified registration is waiting for a schedule. Verify registrations first in Registration Verification.',
+        needsExaminers: 'Examining panel incomplete',
+        notScheduled: 'Not scheduled',
+        online: 'Online',
+        schedule: 'Schedule',
+        reschedule: 'Change',
+        publish: 'Publish',
+        published: 'Published',
+        dialogTitle: 'Schedule for :name',
+        fields: {
+            startsAt: 'Starts',
+            endsAt: 'Ends',
+            room: 'Room',
+            noRoom: 'No room (online only)',
+            meetingUrl: 'Online meeting link (optional)',
+            notes: 'Notes',
+        },
+        publishedHint:
+            'This schedule is published; saving a change notifies everyone again.',
+    },
+    mySchedules: {
+        title: 'My Schedule',
+        description:
+            'Published seminars and defenses where you are a supervisor or examiner. Upcoming ones first.',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'You have no scheduled seminars or defenses.',
+        columns: {
+            student: 'Student',
+            activity: 'Activity',
+            time: 'Time',
+            place: 'Place',
+            role: 'Your role',
+        },
+        done: 'Done',
+        join: 'Join meeting',
+    },
+    rooms: {
+        title: 'Rooms',
+        description:
+            'Rooms and online meeting links for seminars and defenses.',
+        searchPlaceholder: 'Search name or location',
+        empty: 'No rooms yet.',
+        itemLabel: 'rooms',
+        columns: {
+            name: 'Name',
+            location: 'Location',
+            capacity: 'Capacity',
+            meeting: 'Meeting link',
+            status: 'Status',
+        },
+        createTitle: 'Add room',
+        editTitle: 'Edit room',
+        formDescription: 'Inactive rooms cannot be scheduled.',
+        fields: {
+            name: 'Name',
+            namePlaceholder: 'e.g. Seminar Room 2',
+            location: 'Location',
+            locationPlaceholder: 'e.g. Building A, 2nd floor',
+            capacity: 'Capacity',
+            meetingUrl: 'Online meeting link (optional)',
+            status: 'Status',
+        },
+        people: ':count people',
+    },
+    periods: {
+        title: 'Seminar/Defense Periods',
+        description:
+            'Registration windows per study program. Students can register only while a period is open and both supervisors approved the stage.',
+        searchPlaceholder: 'Search period name',
+        empty: 'No periods yet.',
+        columns: {
+            name: 'Period',
+            program: 'Study program',
+            schedule: 'Registration',
+            registrations: 'Registrants',
+            status: 'Status',
+        },
+        open: 'Open',
+        closed: 'Closed',
+        quota: 'quota :quota',
+        createTitle: 'Open a period',
+        editTitle: 'Edit period',
+        formDescription:
+            'Choose the documents students must upload. Once students registered, the program, kind, and documents are locked.',
+        fields: {
+            program: 'Study program',
+            programPlaceholder: 'Choose a study program',
+            type: 'Activity',
+            name: 'Name',
+            namePlaceholder: 'e.g. Proposal Seminar Wave 1 2026/2027',
+            opensAt: 'Opens',
+            closesAt: 'Closes',
+            quota: 'Quota (optional)',
+            notes: 'Notes for students',
+            documents: 'Required documents',
+            noDocuments:
+                'No active document types. Add them in Document Management.',
+        },
+        deleteDetails: 'Only periods without registrants can be deleted.',
+    },
+    registration: {
+        panelTitle: 'Examining panel',
+        panelPending: 'Not assigned by the Kaprodi yet',
+        presentation: {
+            download: 'Download slides',
+            title: 'Presentation slides (PPT)',
+            description:
+                'Send your slides for the panel. A proposal seminar is examined by supervisor 1 and examiner 1; a final defense by both supervisors and both examiners.',
+            empty: 'No slides sent yet.',
+            file: 'Slide file',
+            hint: ':extensions format, up to :max MB. Sending again replaces the previous file.',
+            send: 'Send slides',
+            replace: 'Replace slides',
+        },
+        noThesis:
+            'You can register once your title is approved and your supervisors are assigned.',
+        notAvailable: 'Your study program level does not have this stage.',
+        approvalTitle: 'Supervisor approval',
+        approvalComplete:
+            'Both supervisors approved. You may register when a period is open.',
+        approvalIncomplete:
+            'Both supervisors must approve the same draft version in supervision before you can register.',
+        supervisorApproved: 'Supervisor :position: approved',
+        supervisorPending: 'Supervisor :position: not yet',
+        requirementsTitle: {
+            final_defense: 'Final defense requirements',
+            yudisium: 'Graduation requirements',
+        },
+        requirementsMet: {
+            final_defense:
+                'Academic requirements met: all credits completed and the GPA reaches the minimum (Academic Guidelines Art. 73).',
+            yudisium:
+                'Graduation requirements met: the minimum GPA, no E grades, and D grades within the limit (Academic Guidelines Art. 80).',
+        },
+        requirementsUnset: {
+            final_defense:
+                'Your program has not set academic defense requirements; registration only checks the seminar and supervisor approvals.',
+            yudisium:
+                'Your program has not set graduation requirements; registration only checks the completed final defense.',
+        },
+        requirementsNotMet: {
+            final_defense:
+                'Defense registration stays locked until all credits are completed and the GPA reaches the minimum (Academic Guidelines Art. 73).',
+            yudisium:
+                'Yudisium registration stays locked until the graduation requirements are met: the minimum GPA, no E grades, and D grades within the limit (Academic Guidelines Art. 80).',
+        },
+        requirementsBlocked: {
+            eligible: '',
+            not_eligible: '',
+            unverified:
+                'Your academic data from SIAKAD Cloud is incomplete, so these requirements cannot be confirmed yet.',
+            needs_refresh:
+                'Your academic data is too old. Wait for the next SIAKAD Cloud sync.',
+        },
+        seminarPassed: 'Proposal seminar passed',
+        seminarPending: 'Proposal seminar not passed yet',
+        periodsTitle: 'Open periods',
+        noPeriods: 'No period is open for your study program right now.',
+        closesAt: 'Closes :date',
+        full: 'Quota full',
+        uploadHint: 'Allowed: :extensions, up to :size MB per file.',
+        submit: 'Register',
+        resubmit: 'Send fixes',
+        currentTitle: 'Your registration',
+        scheduleTitle: 'Schedule',
+        resultTitle: 'Result',
+        finalScore: 'Final score: :score',
+        submittedOn: 'Submitted :date',
+        notes: 'Sekprodi notes',
+        replaceHint: 'Upload only the documents you need to replace.',
+        currentFile: 'Current file: :name',
+    },
+    verification: {
+        title: 'Registration Verification',
+        description:
+            'Check registrations of your study programs. Notes are required when asking for fixes or rejecting.',
+        searchPlaceholder: 'Search student or student ID',
+        empty: 'No registrations with this status.',
+        columns: {
+            student: 'Student',
+            period: 'Period',
+            submittedAt: 'Submitted',
+            status: 'Status',
+        },
+        review: 'Review',
+        view: 'View',
+        dialogTitle: 'Verify registration',
+        documents: 'Documents',
+        decision: 'Decision',
+        decisions: {
+            verified: 'Verify',
+            revision_requested: 'Ask for fixes',
+            rejected: 'Reject',
+        },
+        notes: 'Notes for the student',
+        notesPlaceholder: 'Required when asking for fixes or rejecting',
+        submitDecision: 'Save decision',
+        decidedBy: 'Decided by :name on :date',
+    },
+};
+
+export default activities;
